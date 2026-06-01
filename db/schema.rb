@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_06_01_214510) do
+ActiveRecord::Schema[8.0].define(version: 2026_06_01_214557) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -71,6 +71,43 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_01_214510) do
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_admin_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_admin_users_on_reset_password_token", unique: true
+  end
+
+  create_table "budgets", force: :cascade do |t|
+    t.float "amount", null: false
+    t.string "period", null: false
+    t.integer "alert_threshold"
+    t.bigint "category_id", null: false
+    t.bigint "organization_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_budgets_on_category_id"
+    t.index ["organization_id"], name: "index_budgets_on_organization_id"
+  end
+
+  create_table "categories", force: :cascade do |t|
+    t.string "name", null: false
+    t.boolean "is_default", default: false
+    t.bigint "organization_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["organization_id"], name: "index_categories_on_organization_id"
+  end
+
+  create_table "expenses", force: :cascade do |t|
+    t.float "amount", null: false
+    t.date "date", null: false
+    t.string "description", null: false
+    t.string "merchant"
+    t.text "notes"
+    t.bigint "category_id", null: false
+    t.bigint "user_id", null: false
+    t.bigint "organization_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_expenses_on_category_id"
+    t.index ["organization_id"], name: "index_expenses_on_organization_id"
+    t.index ["user_id"], name: "index_expenses_on_user_id"
   end
 
   create_table "friendly_id_slugs", force: :cascade do |t|
@@ -341,6 +378,12 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_01_214510) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "budgets", "categories"
+  add_foreign_key "budgets", "organizations"
+  add_foreign_key "categories", "organizations"
+  add_foreign_key "expenses", "categories"
+  add_foreign_key "expenses", "organizations"
+  add_foreign_key "expenses", "users"
   add_foreign_key "solid_queue_blocked_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_claimed_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_failed_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
