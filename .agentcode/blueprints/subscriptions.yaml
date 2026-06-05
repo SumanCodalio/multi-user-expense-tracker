@@ -1,0 +1,103 @@
+model: Subscription
+slug: subscriptions
+table: subscriptions
+
+options:
+  belongs_to_organization: true
+  soft_deletes: false
+  audit_trail: false
+  pagination: true
+  per_page: 25
+
+columns:
+  plan_name:
+    type: string
+    nullable: false
+    default: "Pro Team"
+    filterable: true
+    sortable: true
+    searchable: true
+  status:
+    type: string
+    nullable: false
+    default: "active"
+    filterable: true
+    sortable: true
+  price_cents:
+    type: integer
+    nullable: false
+    default: 24900
+    sortable: true
+  currency:
+    type: string
+    nullable: false
+    default: "usd"
+    filterable: true
+  active_users_limit:
+    type: integer
+    nullable: false
+    default: 25
+  monthly_records_limit:
+    type: integer
+    nullable: false
+    default: 10000
+  current_period_start:
+    type: date
+    nullable: true
+    filterable: true
+    sortable: true
+  current_period_end:
+    type: date
+    nullable: true
+    filterable: true
+    sortable: true
+  external_customer_id:
+    type: string
+    nullable: true
+    searchable: true
+  external_subscription_id:
+    type: string
+    nullable: true
+    searchable: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: hasMany
+    model: BillingInvoice
+
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: &subscription_writable
+      - plan_name
+      - status
+      - price_cents
+      - currency
+      - active_users_limit
+      - monthly_records_limit
+      - current_period_start
+      - current_period_end
+      - external_customer_id
+      - external_subscription_id
+    update_fields: *subscription_writable
+  member:
+    actions: [index, show]
+    show_fields:
+      - id
+      - plan_name
+      - status
+      - price_cents
+      - currency
+      - active_users_limit
+      - monthly_records_limit
+      - current_period_start
+      - current_period_end
+      - created_at
+      - updated_at
+    create_fields: []
+    update_fields: []
+    hidden_fields:
+      - external_customer_id
+      - external_subscription_id

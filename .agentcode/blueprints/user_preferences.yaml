@@ -1,0 +1,97 @@
+model: UserPreference
+slug: user_preferences
+table: user_preferences
+
+options:
+  belongs_to_organization: true
+  soft_deletes: false
+  audit_trail: false
+  pagination: true
+  per_page: 25
+
+columns:
+  user_id:
+    type: foreignId
+    foreign_model: User
+    nullable: false
+    index: true
+    filterable: true
+  theme:
+    type: string
+    nullable: false
+    default: "system"
+    filterable: true
+  email_notifications:
+    type: boolean
+    nullable: false
+    default: true
+    filterable: true
+  weekly_summary:
+    type: boolean
+    nullable: false
+    default: true
+    filterable: true
+  budget_alerts_enabled:
+    type: boolean
+    nullable: false
+    default: true
+    filterable: true
+  high_contrast:
+    type: boolean
+    nullable: false
+    default: false
+    filterable: true
+  text_scale:
+    type: integer
+    nullable: false
+    default: 100
+  reduced_motion:
+    type: boolean
+    nullable: false
+    default: false
+    filterable: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: belongsTo
+    model: User
+
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: &user_preference_writable
+      - user_id
+      - theme
+      - email_notifications
+      - weekly_summary
+      - budget_alerts_enabled
+      - high_contrast
+      - text_scale
+      - reduced_motion
+    update_fields: *user_preference_writable
+  member:
+    actions: [index, show, store, update]
+    show_fields:
+      - id
+      - user_id
+      - theme
+      - email_notifications
+      - weekly_summary
+      - budget_alerts_enabled
+      - high_contrast
+      - text_scale
+      - reduced_motion
+      - created_at
+      - updated_at
+    create_fields: *user_preference_writable
+    update_fields:
+      - theme
+      - email_notifications
+      - weekly_summary
+      - budget_alerts_enabled
+      - high_contrast
+      - text_scale
+      - reduced_motion
+    hidden_fields: []

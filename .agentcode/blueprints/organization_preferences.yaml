@@ -1,0 +1,70 @@
+model: OrganizationPreference
+slug: organization_preferences
+table: organization_preferences
+
+options:
+  belongs_to_organization: true
+  soft_deletes: false
+  audit_trail: false
+  pagination: true
+  per_page: 25
+
+columns:
+  currency:
+    type: string
+    nullable: false
+    default: "usd"
+    filterable: true
+  timezone:
+    type: string
+    nullable: false
+    default: "utc-5"
+    filterable: true
+  date_format:
+    type: string
+    nullable: false
+    default: "mm-dd-yyyy"
+    filterable: true
+  email_notifications:
+    type: boolean
+    nullable: false
+    default: true
+    filterable: true
+  monthly_records_limit:
+    type: integer
+    nullable: true
+  active_users_limit:
+    type: integer
+    nullable: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: &organization_preference_writable
+      - currency
+      - timezone
+      - date_format
+      - email_notifications
+      - monthly_records_limit
+      - active_users_limit
+    update_fields: *organization_preference_writable
+  member:
+    actions: [index, show]
+    show_fields:
+      - id
+      - currency
+      - timezone
+      - date_format
+      - email_notifications
+      - created_at
+      - updated_at
+    create_fields: []
+    update_fields: []
+    hidden_fields:
+      - monthly_records_limit
+      - active_users_limit

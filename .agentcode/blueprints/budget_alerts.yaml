@@ -1,0 +1,106 @@
+model: BudgetAlert
+slug: budget_alerts
+table: budget_alerts
+
+options:
+  belongs_to_organization: true
+  soft_deletes: false
+  audit_trail: false
+  pagination: true
+  per_page: 25
+
+columns:
+  budget_id:
+    type: foreignId
+    foreign_model: Budget
+    nullable: false
+    index: true
+    filterable: true
+  threshold_percent:
+    type: integer
+    nullable: false
+    filterable: true
+    sortable: true
+  spending_amount:
+    type: decimal
+    nullable: false
+    precision: 12
+    scale: 2
+  budget_amount:
+    type: decimal
+    nullable: false
+    precision: 12
+    scale: 2
+  amount_over:
+    type: decimal
+    nullable: true
+    precision: 12
+    scale: 2
+  message:
+    type: text
+    nullable: false
+    searchable: true
+  delivery_channel:
+    type: string
+    nullable: false
+    default: "in_app"
+    filterable: true
+  status:
+    type: string
+    nullable: false
+    default: "pending"
+    filterable: true
+    sortable: true
+  triggered_at:
+    type: datetime
+    nullable: false
+    filterable: true
+    sortable: true
+  delivered_at:
+    type: datetime
+    nullable: true
+    filterable: true
+    sortable: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: belongsTo
+    model: Budget
+
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: &budget_alert_writable
+      - budget_id
+      - threshold_percent
+      - spending_amount
+      - budget_amount
+      - amount_over
+      - message
+      - delivery_channel
+      - status
+      - triggered_at
+      - delivered_at
+    update_fields: *budget_alert_writable
+  member:
+    actions: [index, show, update]
+    show_fields:
+      - id
+      - budget_id
+      - threshold_percent
+      - spending_amount
+      - budget_amount
+      - amount_over
+      - message
+      - delivery_channel
+      - status
+      - triggered_at
+      - delivered_at
+      - created_at
+      - updated_at
+    create_fields: []
+    update_fields:
+      - status
+    hidden_fields: []

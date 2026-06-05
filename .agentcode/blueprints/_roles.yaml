@@ -1,0 +1,7 @@
+roles:
+  admin:
+    name: Admin
+    description: "Account administrator. Manages users, roles, categories, budgets, reports, billing, and all team expenses."
+  member:
+    name: Member
+    description: "Authenticated team member. Logs and manages own expenses, categories, budgets, reports, and profile preferences."

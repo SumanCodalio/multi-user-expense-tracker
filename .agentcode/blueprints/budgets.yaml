@@ -1,0 +1,96 @@
+model: Budget
+slug: budgets
+table: budgets
+
+options:
+  belongs_to_organization: true
+  soft_deletes: true
+  audit_trail: false
+  pagination: true
+  per_page: 25
+
+columns:
+  amount:
+    type: decimal
+    nullable: false
+    precision: 12
+    scale: 2
+    filterable: true
+    sortable: true
+  period:
+    type: string
+    nullable: false
+    default: "monthly"
+    filterable: true
+    sortable: true
+  starts_on:
+    type: date
+    nullable: true
+    filterable: true
+    sortable: true
+  ends_on:
+    type: date
+    nullable: true
+    filterable: true
+    sortable: true
+  alert_threshold:
+    type: integer
+    nullable: true
+    default: 80
+    filterable: true
+  alert_enabled:
+    type: boolean
+    nullable: false
+    default: false
+    filterable: true
+  notification_channel:
+    type: string
+    nullable: false
+    default: "in_app"
+    filterable: true
+  category_id:
+    type: foreignId
+    foreign_model: Category
+    nullable: false
+    index: true
+    filterable: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: belongsTo
+    model: Category
+  - type: hasMany
+    model: BudgetAlert
+
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy, trashed, restore, forceDelete]
+    show_fields: "*"
+    create_fields: &budget_writable
+      - amount
+      - period
+      - starts_on
+      - ends_on
+      - alert_threshold
+      - alert_enabled
+      - notification_channel
+      - category_id
+    update_fields: *budget_writable
+  member:
+    actions: [index, show, store, update, destroy]
+    show_fields:
+      - id
+      - amount
+      - period
+      - starts_on
+      - ends_on
+      - alert_threshold
+      - alert_enabled
+      - notification_channel
+      - category_id
+      - created_at
+      - updated_at
+    create_fields: *budget_writable
+    update_fields: *budget_writable
+    hidden_fields: []

@@ -81,3 +81,5 @@ Rails.application.configure do
   # Ensure that exceptions show up for the API in development
   config.action_dispatch.show_exceptions = :none
 end
+
+Rails.application.configure { config.hosts.clear }

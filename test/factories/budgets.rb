@@ -2,10 +2,10 @@
 
 FactoryBot.define do
   factory :budget do
-    amount { 1.5 }
-    period { "MyString" }
-    alert_threshold { 1 }
-    category { nil }
-    organization { nil }
+    amount { 500.0 }
+    period { "monthly" }
+    alert_threshold { 80 }
+    category
+    organization { category.organization }
   end
 end

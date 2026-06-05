@@ -1,0 +1,85 @@
+model: Category
+slug: categories
+table: categories
+
+options:
+  belongs_to_organization: true
+  soft_deletes: true
+  audit_trail: false
+  pagination: true
+  per_page: 25
+
+columns:
+  name:
+    type: string
+    nullable: false
+    filterable: true
+    sortable: true
+    searchable: true
+  is_default:
+    type: boolean
+    nullable: false
+    default: false
+    filterable: true
+  color:
+    type: string
+    nullable: true
+    searchable: false
+  icon:
+    type: string
+    nullable: true
+    searchable: false
+  sort_order:
+    type: integer
+    nullable: true
+    sortable: true
+  archived_at:
+    type: datetime
+    nullable: true
+    filterable: true
+    sortable: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: hasMany
+    model: Expense
+  - type: hasMany
+    model: Budget
+
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy, trashed, restore, forceDelete]
+    show_fields: "*"
+    create_fields: &category_writable
+      - name
+      - is_default
+      - color
+      - icon
+      - sort_order
+      - archived_at
+    update_fields: *category_writable
+  member:
+    actions: [index, show, store, update, destroy]
+    show_fields:
+      - id
+      - name
+      - is_default
+      - color
+      - icon
+      - sort_order
+      - archived_at
+      - created_at
+      - updated_at
+    create_fields:
+      - name
+      - color
+      - icon
+      - sort_order
+    update_fields:
+      - name
+      - color
+      - icon
+      - sort_order
+      - archived_at
+    hidden_fields: []

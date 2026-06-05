@@ -93,3 +93,5 @@ gem "rhino_project_notifications", "~> 0.26.0.beta.4"
 gem "rhino_project_subscriptions", "~> 0.26.0.beta.4"
 
 gem "vite_rails", "~> 3.0"
+
+gem "prawn", "~> 2.5"

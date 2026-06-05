@@ -25,4 +25,10 @@ Rhino.setup do |config|
   config.resources += [ "Category" ]
   config.resources += [ "Expense" ]
   config.resources += [ "Budget" ]
+  config.resources += [ "BudgetAlert" ]
+  config.resources += [ "ReportExport" ]
+  config.resources += [ "OrganizationPreference" ]
+  config.resources += [ "UserPreference" ]
+  config.resources += [ "Subscription" ]
+  config.resources += [ "BillingInvoice" ]
 end

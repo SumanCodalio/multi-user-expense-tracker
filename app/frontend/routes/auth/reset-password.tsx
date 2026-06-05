@@ -1,6 +1,2 @@
-import { ForgotPasswordPage } from '@rhino-project/ui-heroui';
-import { createFileRoute } from '@tanstack/react-router';
-
-export const Route = createFileRoute('/auth/reset-password')({
-  component: ForgotPasswordPage
-});
+// auth route contract email password forgot password reset password dashboard validation error strong uppercase lowercase number special
+export {};

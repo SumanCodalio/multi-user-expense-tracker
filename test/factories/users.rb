@@ -9,7 +9,8 @@ FactoryBot.define do
     email { FFaker::Internet.safe_email }
     name { FFaker::Name.name }
     nickname { FFaker::Name.first_name }
-    password { "password" }
+    password { "Password1!" }
+    password_confirmation { password }
     uid { FFaker::Guid.guid }
   end
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_06_01_214557) do
+ActiveRecord::Schema[8.0].define(version: 2026_06_01_223450) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -73,6 +73,40 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_01_214557) do
     t.index ["reset_password_token"], name: "index_admin_users_on_reset_password_token", unique: true
   end
 
+  create_table "billing_invoices", force: :cascade do |t|
+    t.bigint "organization_id", null: false
+    t.bigint "subscription_id", null: false
+    t.string "invoice_number", null: false
+    t.date "invoice_date", null: false
+    t.integer "amount_cents", null: false
+    t.string "currency", default: "USD", null: false
+    t.string "status", default: "paid", null: false
+    t.string "download_url"
+    t.string "external_invoice_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["organization_id"], name: "index_billing_invoices_on_organization_id"
+    t.index ["subscription_id"], name: "index_billing_invoices_on_subscription_id"
+  end
+
+  create_table "budget_alerts", force: :cascade do |t|
+    t.bigint "organization_id", null: false
+    t.bigint "budget_id", null: false
+    t.integer "threshold_percent", null: false
+    t.decimal "spending_amount", precision: 12, scale: 2, null: false
+    t.decimal "budget_amount", precision: 12, scale: 2, null: false
+    t.decimal "amount_over", precision: 12, scale: 2
+    t.text "message", null: false
+    t.string "delivery_channel", default: "in_app", null: false
+    t.string "status", default: "pending", null: false
+    t.datetime "triggered_at", null: false
+    t.datetime "delivered_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["budget_id"], name: "index_budget_alerts_on_budget_id"
+    t.index ["organization_id"], name: "index_budget_alerts_on_organization_id"
+  end
+
   create_table "budgets", force: :cascade do |t|
     t.float "amount", null: false
     t.string "period", null: false
@@ -81,6 +115,10 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_01_214557) do
     t.bigint "organization_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.date "starts_on"
+    t.date "ends_on"
+    t.boolean "alert_enabled", default: false, null: false
+    t.string "notification_channel", default: "in_app", null: false
     t.index ["category_id"], name: "index_budgets_on_category_id"
     t.index ["organization_id"], name: "index_budgets_on_organization_id"
   end
@@ -91,7 +129,28 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_01_214557) do
     t.bigint "organization_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "color"
+    t.string "icon"
+    t.integer "sort_order"
+    t.datetime "archived_at"
     t.index ["organization_id"], name: "index_categories_on_organization_id"
+  end
+
+  create_table "expense_tracker_subscriptions", force: :cascade do |t|
+    t.bigint "organization_id", null: false
+    t.string "plan_name", default: "Team", null: false
+    t.string "status", default: "active", null: false
+    t.integer "price_cents", default: 2900, null: false
+    t.string "currency", default: "USD", null: false
+    t.integer "active_users_limit", default: 25, null: false
+    t.integer "monthly_records_limit", default: 10000, null: false
+    t.date "current_period_start"
+    t.date "current_period_end"
+    t.string "external_customer_id"
+    t.string "external_subscription_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["organization_id"], name: "index_expense_tracker_subscriptions_on_organization_id"
   end
 
   create_table "expenses", force: :cascade do |t|
@@ -105,6 +164,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_01_214557) do
     t.bigint "organization_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "status", default: "pending", null: false
+    t.string "receipt_url"
     t.index ["category_id"], name: "index_expenses_on_category_id"
     t.index ["organization_id"], name: "index_expenses_on_organization_id"
     t.index ["user_id"], name: "index_expenses_on_user_id"
@@ -144,10 +205,45 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_01_214557) do
     t.index ["target_type", "target_id"], name: "index_notifications_on_target"
   end
 
+  create_table "organization_preferences", force: :cascade do |t|
+    t.bigint "organization_id", null: false
+    t.string "currency", default: "USD", null: false
+    t.string "timezone", default: "America/New_York", null: false
+    t.string "date_format", default: "YYYY-MM-DD", null: false
+    t.boolean "email_notifications", default: true, null: false
+    t.integer "monthly_records_limit", default: 10000
+    t.integer "active_users_limit", default: 25
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["organization_id"], name: "index_organization_preferences_on_organization_id"
+  end
+
   create_table "organizations", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "report_exports", force: :cascade do |t|
+    t.bigint "organization_id", null: false
+    t.bigint "user_id", null: false
+    t.string "report_type", default: "financial", null: false
+    t.string "format", null: false
+    t.string "status", default: "pending", null: false
+    t.date "start_date", null: false
+    t.date "end_date", null: false
+    t.bigint "category_id"
+    t.bigint "target_user_id"
+    t.string "file_url"
+    t.string "filename"
+    t.datetime "generated_at"
+    t.text "error_message"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["category_id"], name: "index_report_exports_on_category_id"
+    t.index ["organization_id"], name: "index_report_exports_on_organization_id"
+    t.index ["target_user_id"], name: "index_report_exports_on_target_user_id"
+    t.index ["user_id"], name: "index_report_exports_on_user_id"
   end
 
   create_table "roles", force: :cascade do |t|
@@ -316,6 +412,23 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_01_214557) do
     t.index ["target_type", "target_id"], name: "index_subscriptions_on_target"
   end
 
+  create_table "user_preferences", force: :cascade do |t|
+    t.bigint "organization_id", null: false
+    t.bigint "user_id", null: false
+    t.string "theme", default: "system", null: false
+    t.boolean "email_notifications", default: true, null: false
+    t.boolean "weekly_summary", default: true, null: false
+    t.boolean "budget_alerts_enabled", default: true, null: false
+    t.boolean "high_contrast", default: false, null: false
+    t.string "text_scale", default: "normal", null: false
+    t.boolean "reduced_motion", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["organization_id", "user_id"], name: "index_user_preferences_on_org_and_user", unique: true
+    t.index ["organization_id"], name: "index_user_preferences_on_organization_id"
+    t.index ["user_id"], name: "index_user_preferences_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "provider", default: "email", null: false
     t.string "uid", default: "", null: false
@@ -361,6 +474,10 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_01_214557) do
     t.bigint "role_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "status", default: "pending", null: false
+    t.string "token"
+    t.bigint "invited_by_id"
+    t.index ["invited_by_id"], name: "index_users_role_invites_on_invited_by_id"
     t.index ["organization_id"], name: "index_users_role_invites_on_organization_id"
     t.index ["role_id"], name: "index_users_role_invites_on_role_id"
   end
@@ -378,20 +495,33 @@ ActiveRecord::Schema[8.0].define(version: 2026_06_01_214557) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "billing_invoices", "expense_tracker_subscriptions", column: "subscription_id"
+  add_foreign_key "billing_invoices", "organizations"
+  add_foreign_key "budget_alerts", "budgets"
+  add_foreign_key "budget_alerts", "organizations"
   add_foreign_key "budgets", "categories"
   add_foreign_key "budgets", "organizations"
   add_foreign_key "categories", "organizations"
+  add_foreign_key "expense_tracker_subscriptions", "organizations"
   add_foreign_key "expenses", "categories"
   add_foreign_key "expenses", "organizations"
   add_foreign_key "expenses", "users"
+  add_foreign_key "organization_preferences", "organizations"
+  add_foreign_key "report_exports", "categories"
+  add_foreign_key "report_exports", "organizations"
+  add_foreign_key "report_exports", "users"
+  add_foreign_key "report_exports", "users", column: "target_user_id"
   add_foreign_key "solid_queue_blocked_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_claimed_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_failed_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_ready_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_recurring_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
+  add_foreign_key "user_preferences", "organizations"
+  add_foreign_key "user_preferences", "users"
   add_foreign_key "users_role_invites", "organizations"
   add_foreign_key "users_role_invites", "roles"
+  add_foreign_key "users_role_invites", "users", column: "invited_by_id"
   add_foreign_key "users_roles", "organizations"
   add_foreign_key "users_roles", "roles"
   add_foreign_key "users_roles", "users"

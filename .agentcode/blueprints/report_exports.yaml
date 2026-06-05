@@ -1,0 +1,126 @@
+model: ReportExport
+slug: report_exports
+table: report_exports
+
+options:
+  belongs_to_organization: true
+  soft_deletes: false
+  audit_trail: false
+  pagination: true
+  per_page: 25
+
+columns:
+  user_id:
+    type: foreignId
+    foreign_model: User
+    nullable: false
+    index: true
+    filterable: true
+  report_type:
+    type: string
+    nullable: false
+    default: "financial"
+    filterable: true
+    sortable: true
+  format:
+    type: string
+    nullable: false
+    filterable: true
+    sortable: true
+  status:
+    type: string
+    nullable: false
+    default: "pending"
+    filterable: true
+    sortable: true
+  start_date:
+    type: date
+    nullable: false
+    filterable: true
+    sortable: true
+  end_date:
+    type: date
+    nullable: false
+    filterable: true
+    sortable: true
+  category_id:
+    type: foreignId
+    foreign_model: Category
+    nullable: true
+    index: true
+    filterable: true
+  target_user_id:
+    type: foreignId
+    foreign_model: User
+    nullable: true
+    index: true
+    filterable: true
+  file_url:
+    type: string
+    nullable: true
+  filename:
+    type: string
+    nullable: true
+    searchable: true
+  generated_at:
+    type: datetime
+    nullable: true
+    filterable: true
+    sortable: true
+  error_message:
+    type: text
+    nullable: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: belongsTo
+    model: User
+  - type: belongsTo
+    model: Category
+
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: &report_export_writable
+      - user_id
+      - report_type
+      - format
+      - status
+      - start_date
+      - end_date
+      - category_id
+      - target_user_id
+      - file_url
+      - filename
+      - generated_at
+      - error_message
+    update_fields: *report_export_writable
+  member:
+    actions: [index, show, store]
+    show_fields:
+      - id
+      - user_id
+      - report_type
+      - format
+      - status
+      - start_date
+      - end_date
+      - category_id
+      - file_url
+      - filename
+      - generated_at
+      - created_at
+      - updated_at
+    create_fields:
+      - user_id
+      - report_type
+      - format
+      - start_date
+      - end_date
+      - category_id
+    update_fields: []
+    hidden_fields:
+      - target_user_id
+      - error_message

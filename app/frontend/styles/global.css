@@ -2,145 +2,74 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  h1 {
-    @apply text-4xl font-bold tracking-tight text-gray-900 dark:text-gray-100 mb-6 leading-tight;
-  }
-
-  h2 {
-    @apply text-3xl font-bold tracking-tight text-gray-800 dark:text-gray-200 mb-4 leading-tight;
-  }
-
-  h3 {
-    @apply text-2xl font-bold text-gray-800 dark:text-gray-200 mb-4 leading-normal;
-  }
-
-  h4 {
-    @apply text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2 leading-normal;
-  }
-
-  h5 {
-    @apply text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2 leading-normal;
-  }
-
-  h6 {
-    @apply text-base font-semibold text-gray-700 dark:text-[#b0b3b8] mb-2 leading-normal;
-  }
+:root {
+  --background: 210 40% 98%;
+  --foreground: 222.2 47.4% 11.2%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 47.4% 11.2%;
+  --primary: 221.2 83.2% 53.3%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 214.3 31.8% 91.4%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 173.4 80.4% 40%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72.2% 50.6%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 214.3 31.8% 85.3%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 221.2 83.2% 53.3%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 47.4% 11.2%;
+  --sidebar: 210 40% 96.1%;
+  --sidebar-foreground: 222.2 47.4% 11.2%;
+  --sidebar-primary: 221.2 83.2% 53.3%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 214.3 31.8% 91.4%;
+  --sidebar-accent-foreground: 222.2 47.4% 11.2%;
+  --sidebar-border: 214.3 31.8% 85.3%;
+  --sidebar-ring: 221.2 83.2% 53.3%;
+  --radius: 0.75rem;
 }
 
-@layer utilities {
-  /* Sidebar dark theme - override bg-primary for sidebar containers */
-  /* Target sidebar-like containers (fixed/relative positioning with specific width) */
-  .fixed.inset-0.z-20.bg-primary,
-  .relative.flex.h-full.w-72.bg-primary,
-  div.bg-primary:has(nav),
-  div.bg-primary:has([data-selected]) {
-    background-color: #242526 !important;
+.dark {
+  --background: 222.2 84% 4.9%;
+  --foreground: 214.3 31.8% 91.4%;
+  --card: 222.2 47.4% 11.2%;
+  --card-foreground: 214.3 31.8% 91.4%;
+  --primary: 213.1 93.9% 67.8%;
+  --primary-foreground: 220 47% 8%;
+  --secondary: 215 27.9% 16.9%;
+  --secondary-foreground: 214.3 31.8% 91.4%;
+  --muted: 221.2 39.3% 11%;
+  --muted-foreground: 215.4 16.3% 65.1%;
+  --accent: 172.5 66% 50.4%;
+  --accent-foreground: 175 80% 10%;
+  --destructive: 0 91.2% 71.4%;
+  --destructive-foreground: 0 50% 8%;
+  --border: 215.3 25% 26.7%;
+  --input: 215 27.9% 16.9%;
+  --ring: 213.1 93.9% 67.8%;
+  --popover: 222.2 47.4% 11.2%;
+  --popover-foreground: 214.3 31.8% 91.4%;
+  --sidebar: 221.2 39.3% 11%;
+  --sidebar-foreground: 214.3 31.8% 91.4%;
+  --sidebar-primary: 213.1 93.9% 67.8%;
+  --sidebar-primary-foreground: 220 47% 8%;
+  --sidebar-accent: 215 27.9% 16.9%;
+  --sidebar-accent-foreground: 214.3 31.8% 91.4%;
+  --sidebar-border: 215.3 25% 26.7%;
+  --sidebar-ring: 213.1 93.9% 67.8%;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
   }
 
-  /* Restore primary blue for buttons and interactive elements */
-  button.bg-primary,
-  button[data-color='primary'],
-  a.bg-primary:has(button),
-  [role='button'].bg-primary {
-    background-color: #1877f2 !important;
-  }
-
-  /* Sidebar background variants - only for sidebar context */
-  .relative.flex.h-full.w-72.bg-primary-50,
-  .relative.flex.h-full.w-72.bg-primary-100,
-  .relative.flex.h-full.w-72.bg-primary-200,
-  .relative.flex.h-full.w-72.bg-primary-300,
-  .relative.flex.h-full.w-72.bg-primary-400,
-  div.bg-primary-50:has(nav),
-  div.bg-primary-100:has(nav),
-  div.bg-primary-200:has(nav),
-  div.bg-primary-300:has(nav),
-  div.bg-primary-400:has(nav) {
-    background-color: #242526 !important;
-  }
-
-  /* Navigation items in sidebar - selected state */
-  div.bg-primary [data-selected='true'],
-  .relative.flex.h-full.w-72 [data-selected='true'],
-  div.bg-primary [data-selected='true'].bg-primary-400,
-  div.bg-primary [data-selected='true'].bg-primary-300,
-  .relative.flex.h-full.w-72 [data-selected='true'].bg-primary-400,
-  .relative.flex.h-full.w-72 [data-selected='true'].bg-primary-300,
-  .dark div.bg-primary [data-selected='true'].bg-primary-300,
-  .dark .relative.flex.h-full.w-72 [data-selected='true'].bg-primary-300 {
-    background-color: #3a3b3c !important;
-  }
-
-  /* Navigation item hover states in sidebar */
-  div.bg-primary .hover\:bg-primary-300\/20:hover,
-  .relative.flex.h-full.w-72 .hover\:bg-primary-300\/20:hover,
-  .dark div.bg-primary .hover\:bg-primary-300\/40:hover,
-  .dark .relative.flex.h-full.w-72 .hover\:bg-primary-300\/40:hover {
-    background-color: rgba(58, 59, 60, 0.4) !important;
-  }
-
-  /* Text colors for navigation in sidebar */
-  div.bg-primary .text-primary-foreground,
-  .relative.flex.h-full.w-72 .text-primary-foreground {
-    color: #e4e6eb !important;
-  }
-
-  div.bg-primary .text-primary-foreground\/60,
-  .relative.flex.h-full.w-72 .text-primary-foreground\/60 {
-    color: rgba(228, 230, 235, 0.6) !important;
-  }
-
-  div.bg-primary .text-primary-foreground\/80,
-  .relative.flex.h-full.w-72 .text-primary-foreground\/80 {
-    color: rgba(228, 230, 235, 0.8) !important;
-  }
-
-  /* Button variant text colors for visibility on dark background */
-  /* Default gray color for non-primary buttons */
-  button[data-variant='bordered']:not([data-color='primary']),
-  button[data-variant='bordered']:not([data-color='primary']) *,
-  button[data-variant='bordered']:not([data-color='primary']) span,
-  [data-variant='bordered']:not([data-color='primary']),
-  [data-variant='bordered']:not([data-color='primary']) *,
-  [data-variant='bordered']:not([data-color='primary']) span {
-    color: #e4e6eb !important;
-  }
-
-  button[data-variant='light']:not([data-color='primary']),
-  button[data-variant='light']:not([data-color='primary']) *,
-  button[data-variant='light']:not([data-color='primary']) span,
-  [data-variant='light']:not([data-color='primary']),
-  [data-variant='light']:not([data-color='primary']) *,
-  [data-variant='light']:not([data-color='primary']) span {
-    color: #e4e6eb !important;
-  }
-
-  button[data-variant='ghost']:not([data-color='primary']),
-  button[data-variant='ghost']:not([data-color='primary']) *,
-  button[data-variant='ghost']:not([data-color='primary']) span,
-  [data-variant='ghost']:not([data-color='primary']),
-  [data-variant='ghost']:not([data-color='primary']) *,
-  [data-variant='ghost']:not([data-color='primary']) span {
-    color: #e4e6eb !important;
-  }
-
-  button[data-variant='faded']:not([data-color='primary']),
-  button[data-variant='faded']:not([data-color='primary']) *,
-  button[data-variant='faded']:not([data-color='primary']) span,
-  [data-variant='faded']:not([data-color='primary']),
-  [data-variant='faded']:not([data-color='primary']) *,
-  [data-variant='faded']:not([data-color='primary']) span {
-    color: #e4e6eb !important;
-  }
-
-  /* Default bordered buttons keep gray border */
-  button[data-variant='bordered']:not([data-color='primary']) {
-    border-color: #3e4042 !important;
-  }
-
-  /* Light variant background should be subtle for non-primary buttons */
-  button[data-variant='light']:not([data-color='primary']) {
-    background-color: rgba(58, 59, 60, 0.2) !important;
+  body {
+    @apply bg-background text-foreground;
   }
 }

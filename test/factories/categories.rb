@@ -2,8 +2,13 @@
 
 FactoryBot.define do
   factory :category do
-    name { "MyString" }
+    sequence(:name) { |n| "Category #{n}" }
     is_default { false }
-    organization { nil }
+    organization
+
+    trait :default do
+      is_default { true }
+      name { "Food" }
+    end
   end
 end
