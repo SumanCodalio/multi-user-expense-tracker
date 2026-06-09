@@ -10,4 +10,7 @@
 # production environments keep the framework's default headers.
 if Rails.env.development?
   Rails.application.config.action_dispatch.default_headers["X-Frame-Options"] = "ALLOWALL"
+  Rails.application.config.hosts << /preview-\d+\.preview\.codalio\.com/
+  Rails.application.config.hosts << "localhost"
+  Rails.application.config.hosts << "127.0.0.1"
 end
